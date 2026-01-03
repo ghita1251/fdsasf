@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relational Algebra Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">RelAlg <span class="accent">Pro</span></div>
+    <div class="subtitle">Inspired by RelaX (UIBK)</div>
+</header>
+
+<main>
+    <section class="sidebar">
+        <h3>Dataset (JSON)</h3>
+        <textarea id="dbState">
+{
+  "Students": [
+    {"ID": 1, "Name": "Alice", "GPA": 3.8, "Major": "CS"},
+    {"ID": 2, "Name": "Bob", "GPA": 3.2, "Major": "Math"},
+    {"ID": 3, "Name": "Charlie", "GPA": 3.9, "Major": "CS"}
+  ],
+  "Courses": [
+    {"CID": "CS101", "Title": "Intro DB"},
+    {"CID": "MTH201", "Title": "Calculus"}
+  ]
+}
+        </textarea>
+    </section>
+
+    <section class="workspace">
+        <div class="query-card">
+            <div class="toolbar">
+                <button title="Selection" onclick="insert('σ')">σ</button>
+                <button title="Projection" onclick="insert('π') Bryan">π</button>
+                <button title="Join" onclick="insert('⋈')">⋈</button>
+                <button title="Union" onclick="insert('∪')">∪</button>
+                <button title="Rename" onclick="insert('ρ')">ρ</button>
+            </div>
+            <input type="text" id="queryInput" placeholder="e.g. π Name, Major (σ Major='CS' (Students))" spellcheck="false">
+            <button class="btn-run" onclick="executeRA()">Run Query</button>
+            
+            <div id="errorBox"></div>
+        </div>
+
+        <div id="resultContainer"></div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
